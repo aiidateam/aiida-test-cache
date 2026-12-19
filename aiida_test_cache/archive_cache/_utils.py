@@ -101,12 +101,13 @@ def import_with_migrate(
     try to migrate the archive if --archive-cache-forbid-migration option is not specified
     """
     from aiida.common.exceptions import IncompatibleStorageSchema
-    from aiida.tools.archive import get_format
 
     try:
         import_archive(archive_path, *args, **kwargs)
     except IncompatibleStorageSchema:
         if not forbid_migration:
+            from aiida.tools.archive.abstract import get_format
+
             echo_warning(f'incompatible version detected for {archive_path}, trying migration')
             archive_format = get_format()
             version = archive_format.latest_version
